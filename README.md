@@ -104,8 +104,18 @@ If the in-memory binary can't be downloaded in your environment, point the tests
 
 ## Screenshots
 
-> TODO: add screenshots or a short GIF here (list view, detail with supersede banner, timeline, validation error).
-> Tip: run `npm run seed` first so the screens aren't empty.
+### Decision list and stats
+![Decision list](screenshots/002_homeList.png)
+
+### Decision detail with supersede link
+![Decision detail](screenshots/adr002.png)
+
+### Validation errors
+![Validation](screenshots/new-form.png)
+
+### Timeline
+![Timeline](screenshots/timeline.png)
+
 
 ## Known limitations
 
@@ -113,7 +123,7 @@ If the in-memory binary can't be downloaded in your environment, point the tests
 - **Supersede is not transactional**: it saves two documents sequentially. On a replica set, wrap them in a Mongoose transaction.
 - The related-decisions field exists in the API but has no picker in the UI yet.
 - Search uses case-insensitive regex (fine for small datasets); a MongoDB text index would scale better.
-- The frontend has no automated tests; it was only build-checked (see "Testing status" in the hand-off notes).
+- The frontend has no automated tests; it was tested manually in the browser.
 
 ---
 

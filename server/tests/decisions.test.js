@@ -101,6 +101,22 @@ test('supersede rejects non-accepted targets, self-links and cycles', async () =
   assert.equal(cycle.status, 409);
 });
 
+test('creating a decision with a related id that does not exist returns 400', async () => {
+  const missingId = new mongoose.Types.ObjectId();
+  const res = await request(app).post('/api/decisions').send({
+    title: 'Missing related decision',
+    context: 'related points to nonexistent ID',
+    author: 'Tester',
+    options: [{ title: 'Option A' }, { title: 'Option B' }],
+    tags: ['Test'],
+    related: [missingId],
+  });
+  assert.equal(res.status, 400);
+  const errBody = await res.body.error;
+  assert.ok(errBody.details.some((d) => d.field === 'related'));
+  assert.equal(errBody.message, 'One or more related decisions do not exist');
+});
+
 test('filters by status, tag and search text with pagination metadata', async () => {
   const a = await create({ tags: ['db'] });
   await create({ title: 'Adopt Kubernetes', tags: ['infra'] });

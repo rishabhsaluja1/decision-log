@@ -129,18 +129,18 @@ If the in-memory binary can't be downloaded in your environment, point the tests
 
 ## AI development experience: Code0
 
-> ⚠️ **Fill this section in with your own real experience.** Reviewers evaluate AI usage and your independent understanding, so describe only what you actually did with Code0. Below is a template; replace every placeholder.
+I installed the Code0 (CodeZero) extension, signed in with Frigga and connected this repository. Code0's default Claude provider required a paid Claude Code plan that my account doesn't have, so I switched the AI Provider to OpenRouter and used a free model (LiquidAI LFM3-1.7B). Code0 runs in "asks first" mode, so it explains and proposes changes but needs my approval.
 
-**Overview:** _How did you use the Code0 VS Code extension overall? (e.g. prompts you wrote, what you accepted, what you rewrote.)_
-
-### Code0 tasks (3–5)
+### Code0 task
 
 | # | Task | How Code0 helped | What I verified independently | Outcome |
 |---|---|---|---|---|
-| 1 | _e.g. Understanding the codebase / explaining the supersede flow_ | _…_ | _e.g. traced the controller by hand, ran the cycle test_ | _…_ |
-| 2 | _e.g. Generating the Mongoose schema and Zod validation_ | _…_ | _e.g. posted invalid payloads with curl, checked the 400 response_ | _…_ |
-| 3 | _e.g. Debugging a failing test / PATCH overwriting fields_ | _…_ | _…_ | _…_ |
-| 4 | _e.g. Refactoring business rules into `services/`_ | _…_ | _…_ | _…_ |
-| 5 | _e.g. Writing extra tests / README review_ | _…_ | _…_ | _…_ |
+| 1 | Understanding the supersede cycle check (`wouldCreateCycle` in `server/src/services/decisionRules.js`) | I asked it to explain how the function works and why it's needed, with a concrete example. It walked through a three-decision chain in a step-by-step trace table. | I read the function myself and traced the example by hand: the loop follows `supersedes` links backwards from the decision being replaced and returns true if it reaches the replacement. I also checked the cycle-prevention test in `server/tests/decisions.test.js`. | The explanation matched the code. I now understand how circular supersede chains are prevented (the API returns 409). |
 
-**What I learned / what I'd do differently:** _…_
+**Prompt used:** "Explain how wouldCreateCycle in server/src/services/decisionRules.js works and why it is needed when superseding a decision. Walk through a concrete example."
+
+![Code0 task 1, prompt and start of the answer](screenshots/code0-task1-a.png)
+
+![Code0 task 1, trace table and rest of the answer](screenshots/code0-task1-b.png)
+
+**What I learned:** A free, small model is good for explanations, but its output still needs checking against the real code.

@@ -1,0 +1,46 @@
+What I'm going to build
+
+Project: DecisionLog, a tracker for architecture decision records (ADRs). Teams log technical decisions, the options they weighed, and the outcome, then see how decisions replace each other over time.
+
+Stack and structure
+
+Backend (Express + Mongoose + Zod): a layered setup of routes → validation → controllers → business rules → model, with central error handling.
+Frontend (React + Vite): a filterable list with stats, a create/edit form, a detail page with actions, and a timeline view.
+Tests: API tests using Node's built-in test runner, supertest, and an in-memory MongoDB.
+Docs: a README with every section the task asks for. The Code0 section is a template for you to fill in honestly.
+
+What makes it more than CRUD
+
+Atomic sequential numbering (ADR-001, ADR-002…) using a counter collection, which avoids race conditions.
+A status state machine: proposed → accepted/rejected, accepted → deprecated. Illegal transitions return 409.
+An accepted decision needs an outcome, and its core fields are locked, like real ADRs.
+Supersede workflow with cycle detection, so decision chains stay valid.
+Stats (aggregation pipelines) and a timeline endpoint.
+
+Starting now.
+
+The shell didn't expand the brace shorthand in mkdir, so some folders were never created. I'll create them properly and rewrite the files that failed.
+
+The backend loads cleanly, and the update schema doesn't leak defaults into PATCH requests. Next I'll try the test suite. It needs a MongoDB binary, which the sandbox may not be able to download.
+
+DecisionLog is built: the full MERN project is in decision-log.zip, with the backend tests passing and the frontend only build-checked.
+
+What I tested
+Backend tests: all 10 API tests pass against a real MongoDB. They cover validation, sequential numbering, status transitions, locked fields, supersede and cycle prevention, filters, delete rules and stats.
+Live API: I seeded the database, started the server and hit the real endpoints, including the error cases (bad input, malformed JSON, unknown routes).
+Frontend: it builds cleanly, but I couldn't open it in a browser here. Click through the main flows once on your machine (create, accept, supersede, timeline) before you submit.
+Test setup: mongodb-memory-server couldn't download its binary in my sandbox, so I ran the tests against a local mongod using TEST_MONGO_URI. On your machine, npm test should work without it, and the README explains the fallback.
+Run it
+bash
+npm run install:all
+cp server/.env.example server/.env
+npm run seed
+npm run dev:server    # terminal 1
+npm run dev:client    # terminal 2 → http://localhost:5173
+What you still need to do
+Fill in the Code0 section of the README yourself. Install the extension, then use it for 3–5 real tasks. Good candidates are explaining the supersede logic, adding a related-decisions picker (a known gap), writing a frontend test, or refactoring decisionController.js. The README has a table with columns for task, how Code0 helped, what you verified independently, and the outcome. Reviewers weigh both AI use and your own understanding, so write only what you actually did.
+Add screenshots where the README has the TODO.
+Know the code well enough to explain it. The parts worth understanding are services/decisionRules.js (the state machine and cycle check), the counter-based numbering in models/Decision.js, and the locked-field rule in the controller's update.
+Push to a public GitHub repo and share the link.
+
+The README lists known limitations: no authentication, supersede isn't wrapped in a transaction, and the related-decisions field has no picker in the UI yet. If you'd like, I can add JWT auth next, or a related-decisions picker for the Code0 exercise.

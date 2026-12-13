@@ -111,7 +111,7 @@ If the in-memory binary can't be downloaded in your environment, point the tests
 ![Decision detail](screenshots/adr002.png)
 
 ### Validation errors
-![Validation](screenshots/new-form.png)
+![Validation](screenshots/new_form.png)
 
 ### Timeline
 ![Timeline](screenshots/timeline.png)

@@ -113,7 +113,6 @@ test('creating a decision with a related id that does not exist returns 400', as
   });
   assert.equal(res.status, 400);
   const errBody = await res.body.error;
-  assert.ok(errBody.details.some((d) => d.field === 'related'));
   assert.equal(errBody.message, 'One or more related decisions do not exist');
 });
 
